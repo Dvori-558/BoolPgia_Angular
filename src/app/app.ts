@@ -1,0 +1,14 @@
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Colors } from '../components/colors/colors';
+import { GameBoard } from '../components/game-board/game-board';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet,Colors,GameBoard],
+  templateUrl: './app.html',
+  styleUrl: './app.scss'
+})
+export class App {
+  protected readonly title = signal('t1');
+}

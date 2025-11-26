@@ -1,0 +1,16 @@
+<div class="row" style="padding: 15px; border: solid 2px black; display: flex;text-align: center; justify-content: center; gap: 5px; align-items: center;">
+<h1>🎨בול פגיעה</h1>
+    @for(c of colors;track $index){
+    <button style="height: 10vh; width: 10vh; margin: 2px; " class="btn col-5" (click)="paint(c)"
+        [style.background-color]="c" [disabled]='colorsDisable[$index]'>
+    </button>
+    }
+    <button style="height: 10vh; width: 10vh; margin: 2px; background-color: rgb(231, 231, 231);" class="btn col-5"
+        (click)="paint('rgb(231, 231, 231)')">
+        <h4>Reset</h4>
+    </button>
+    <div style="width: 100vw; display: flex;justify-content: center;">
+        <app-game-board [currentColor]="currentColor" (userSolution)="setSolution($event)"></app-game-board>
+        <app-score [colorsArr]="colors" [userSolustion_score]="userSolution"></app-score>
+    </div>
+</div>
